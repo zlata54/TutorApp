@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -21,28 +22,38 @@ namespace TutorApp
     public partial class LessonDetailsWindow : Window
     {
         private Lesson _lesson;
+        private bool _isEditMode;
 
         /// <summary>
         /// Инициализирует окно и заполняет поля текущими данными занятия
         /// </summary>
         /// <param name="lesson">Занятие для редактирования</param>
-        public LessonDetailsWindow(Lesson lesson)
+        /// <param name="isEditMode">Режим редактирования (true - можно менять всё, false - только оценку и статус)</param>
+        public LessonDetailsWindow(Lesson lesson, bool isEditMode = true)
         {
             InitializeComponent();
             _lesson = lesson;
+            _isEditMode = isEditMode;
 
             LoadStudents();
 
-            // Заполняем поля
             cbStudents.SelectedValue = _lesson.StudentId;
             dpDate.SelectedDate = _lesson.Date.Date;
             txtHours.Text = _lesson.Date.Hour.ToString("D2");
             txtMinutes.Text = _lesson.Date.Minute.ToString("D2");
             txtDuration.Text = _lesson.Duration.ToString();
+            txtPrice.Text = _lesson.Price.ToString();
             txtTopic.Text = _lesson.Topic;
             cbStatus.SelectedIndex = (int)_lesson.Status;
             txtGrade.Text = _lesson.Grade?.ToString() ?? "";
             txtHomework.Text = _lesson.Homework;
+
+            // Если открыто для оценки (не для редактирования), скрываем лишние поля
+            if (!_isEditMode)
+            {
+                EditFieldsPanel.Visibility = Visibility.Collapsed; 
+                this.Title = "Оценка занятия"; 
+            }
         }
 
         /// <summary>
@@ -75,6 +86,7 @@ namespace TutorApp
                 DateTime startTime = dpDate.SelectedDate.Value.Date.AddHours(hours).AddMinutes(minutes);
                 int duration = int.Parse(txtDuration.Text);
                 DateTime endTime = startTime.AddMinutes(duration);
+                decimal price = decimal.Parse(txtPrice.Text);
 
                 using (var db = new AppDbContext())
                 {
@@ -101,6 +113,7 @@ namespace TutorApp
                         lessonToUpdate.StudentId = (int)cbStudents.SelectedValue;
                         lessonToUpdate.Date = startTime;
                         lessonToUpdate.Duration = duration;
+                        lessonToUpdate.Price = price;
                         lessonToUpdate.Topic = txtTopic.Text.Trim();
                         lessonToUpdate.Status = (LessonStatus)cbStatus.SelectedIndex;
 

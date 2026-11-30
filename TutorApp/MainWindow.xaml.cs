@@ -119,7 +119,6 @@ namespace TutorApp
 
         private void CompleteLesson_Click(object sender, RoutedEventArgs e) { /* Отметка о проведении */ }
 
-        private void AddPayment_Click(object sender, RoutedEventArgs e) { /* Внести оплату */ }
         private void ShowStudentReport_Click(object sender, RoutedEventArgs e) { /* Отчет по ученику */ }
 
         /// <summary>
@@ -145,21 +144,33 @@ namespace TutorApp
             using (var db = new AppDbContext())
             {
                 var myStudentIds = db.Students.Where(s => s.UserId == CurrentUser.Id).Select(s => s.Id).ToList();
-                var query = db.Lessons.Include("Student").Where(l => myStudentIds.Contains(l.StudentId));
 
-                // Фильтр по статусу
+                var allLessons = db.Lessons.Include("Student").Where(l => myStudentIds.Contains(l.StudentId)).ToList();
+
+                if (ScheduleDatePicker != null && ScheduleDatePicker.SelectedDate.HasValue)
+                {
+                    DateTime filterDate = ScheduleDatePicker.SelectedDate.Value.Date;
+                    allLessons = allLessons.Where(l => l.Date.Date == filterDate).ToList();
+                }
+
                 if (StatusFilterCombo.SelectedIndex == 1)
-                    query = query.Where(l => l.Status == LessonStatus.Planned);
+                    allLessons = allLessons.Where(l => l.Status == LessonStatus.Planned).ToList();
                 else if (StatusFilterCombo.SelectedIndex == 2)
-                    query = query.Where(l => l.Status == LessonStatus.Completed);
+                    allLessons = allLessons.Where(l => l.Status == LessonStatus.Completed).ToList();
                 else if (StatusFilterCombo.SelectedIndex == 3)
-                    query = query.Where(l => l.Status == LessonStatus.Cancelled);
+                    allLessons = allLessons.Where(l => l.Status == LessonStatus.Cancelled).ToList();
 
-                var result = query.OrderBy(l => l.Date).ToList();
-                LessonsDataGrid.ItemsSource = result;
+                LessonsDataGrid.ItemsSource = allLessons.OrderBy(l => l.Date).ToList();
             }
         }
 
+        private void ScheduleDatePicker_SelectedDateChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+        {
+            if (IsLoaded)
+            {
+                LoadLessons();
+            }
+        }
 
         private void StatusFilterCombo_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
         {
@@ -175,19 +186,23 @@ namespace TutorApp
                 return;
             }
 
-            LessonDetailsWindow detailsWindow = new LessonDetailsWindow(selectedLesson);
+            LessonDetailsWindow detailsWindow = new LessonDetailsWindow(selectedLesson, true);
             if (detailsWindow.ShowDialog() == true)
             {
-                LoadLessons(); 
+                LoadLessons();
             }
         }
 
         private void ChangeLessonStatus_Click(object sender, RoutedEventArgs e)
         {
             var selectedLesson = LessonsDataGrid.SelectedItem as Lesson;
-            if (selectedLesson == null) return;
+            if (selectedLesson == null)
+            {
+                MessageBox.Show("Выберите занятие!", "Внимание");
+                return;
+            }
 
-            LessonDetailsWindow detailsWindow = new LessonDetailsWindow(selectedLesson);
+            LessonDetailsWindow detailsWindow = new LessonDetailsWindow(selectedLesson, false);
             if (detailsWindow.ShowDialog() == true)
             {
                 LoadLessons();
@@ -221,6 +236,57 @@ namespace TutorApp
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             LoadLessons();
+            LoadBalances();
+        }
+
+        /// <summary>
+        /// Загружает финансовую сводку по ученикам и общий баланс
+        /// </summary>
+        private void LoadBalances()
+        {
+            if (BalancesDataGrid == null) return;
+
+            var facade = new ReportFacade();
+
+            // Получаем сводку по каждому ученику
+            var summary = facade.GetBalancesSummary();
+            BalancesDataGrid.ItemsSource = summary;
+
+            // Считаем общий баланс
+            decimal totalBalance = summary.Sum(s => s.Balance);
+
+            if (totalBalance < 0)
+            {
+                TotalDebtText.Text = $"{Math.Abs(totalBalance):N0} руб. (долг)";
+                TotalDebtText.Foreground = System.Windows.Media.Brushes.Red;
+            }
+            else if (totalBalance > 0)
+            {
+                TotalDebtText.Text = $"{totalBalance:N0} руб. (аванс)";
+                TotalDebtText.Foreground = System.Windows.Media.Brushes.Green;
+            }
+            else
+            {
+                TotalDebtText.Text = "0 руб.";
+                TotalDebtText.Foreground = System.Windows.Media.Brushes.Gray;
+            }
+        }
+
+        private void AddPayment_Click(object sender, RoutedEventArgs e)
+        {
+            AddPaymentWindow addWindow = new AddPaymentWindow();
+            if (addWindow.ShowDialog() == true)
+            {
+                LoadBalances();
+            }
+        }
+
+        private void DeletePayment_Click(object sender, RoutedEventArgs e)
+        {
+            PaymentsListWindow listWindow = new PaymentsListWindow();
+            listWindow.ShowDialog();
+
+            LoadBalances();
         }
     }
 }

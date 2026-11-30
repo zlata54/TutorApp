@@ -32,6 +32,9 @@ namespace TutorApp.Models
         [MaxLength(200)]
         public string Topic { get; set; } = string.Empty;
 
+        /// <summary>Стоимость этого конкретного занятия (если не указана, используется 1000)</summary>
+        public decimal Price { get; set; } = 1000m;
+
         /// <summary>Статус занятия (запланировано, проведено, отменено)</summary>
         [Required]
         public LessonStatus Status { get; set; } = LessonStatus.Planned;

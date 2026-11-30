@@ -11,29 +11,34 @@
             <TextBlock Text="Детали занятия" FontSize="22" FontWeight="Bold" Foreground="#3E2723" 
                        HorizontalAlignment="Center" Margin="0,0,0,20"/>
 
-            <TextBlock Text="Ученик:" FontWeight="Bold" Foreground="#3E2723"/>
-            <ComboBox Name="cbStudents" Height="30" Margin="0,5,0,10" BorderBrush="#3E2723" BorderThickness="1"
-                      DisplayMemberPath="LastName" SelectedValuePath="Id" Foreground="#3E2723" VerticalContentAlignment="Center"/>
+            <StackPanel Name="EditFieldsPanel">
+                <TextBlock Text="Ученик:" FontWeight="Bold" Foreground="#3E2723"/>
+                <ComboBox Name="cbStudents" Height="30" Margin="0,5,0,10" BorderBrush="#3E2723" BorderThickness="1"
+                          DisplayMemberPath="LastName" SelectedValuePath="Id" Foreground="#3E2723" VerticalContentAlignment="Center"/>
 
-            <TextBlock Text="Дата и время:" FontWeight="Bold" Foreground="#3E2723"/>
-            <DatePicker Name="dpDate" Height="30" Margin="0,5,0,10" BorderBrush="#3E2723" BorderThickness="1" VerticalContentAlignment="Center"/>
+                <TextBlock Text="Дата и время:" FontWeight="Bold" Foreground="#3E2723"/>
+                <DatePicker Name="dpDate" Height="30" Margin="0,5,0,10" BorderBrush="#3E2723" BorderThickness="1" VerticalContentAlignment="Center"/>
 
-            <Grid Margin="0,0,0,10">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-                <TextBox Name="txtHours" Grid.Column="0" Height="30" VerticalContentAlignment="Center" Padding="5,0" BorderBrush="#3E2723" BorderThickness="1"/>
-                <TextBlock Grid.Column="1" Text=":" VerticalAlignment="Center" Margin="5,0" FontWeight="Bold"/>
-                <TextBox Name="txtMinutes" Grid.Column="2" Height="30" VerticalContentAlignment="Center" Padding="5,0" BorderBrush="#3E2723" BorderThickness="1"/>
-            </Grid>
+                <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox Name="txtHours" Grid.Column="0" Height="30" VerticalContentAlignment="Center" Padding="5,0" BorderBrush="#3E2723" BorderThickness="1"/>
+                    <TextBlock Grid.Column="1" Text=":" VerticalAlignment="Center" Margin="5,0" FontWeight="Bold"/>
+                    <TextBox Name="txtMinutes" Grid.Column="2" Height="30" VerticalContentAlignment="Center" Padding="5,0" BorderBrush="#3E2723" BorderThickness="1"/>
+                </Grid>
 
-            <TextBlock Text="Длительность (мин):" FontWeight="Bold" Foreground="#3E2723"/>
-            <TextBox Name="txtDuration" Height="30" Margin="0,5,0,10" VerticalContentAlignment="Center" Padding="5,0" BorderBrush="#3E2723" BorderThickness="1"/>
+                <TextBlock Text="Длительность (мин):" FontWeight="Bold" Foreground="#3E2723"/>
+                <TextBox Name="txtDuration" Height="30" Margin="0,5,0,10" VerticalContentAlignment="Center" Padding="5,0" BorderBrush="#3E2723" BorderThickness="1"/>
 
-            <TextBlock Text="Тема занятия:" FontWeight="Bold" Foreground="#3E2723"/>
-            <TextBox Name="txtTopic" Height="30" Margin="0,5,0,15" VerticalContentAlignment="Center" Padding="5,0" BorderBrush="#3E2723" BorderThickness="1"/>
+                <TextBlock Text="Стоимость (руб):" FontWeight="Bold" Foreground="#3E2723"/>
+                <TextBox Name="txtPrice" Height="30" Margin="0,5,0,15" VerticalContentAlignment="Center" Padding="5,0" BorderBrush="#3E2723" BorderThickness="1" Text="1000"/>
+                
+                <TextBlock Text="Тема занятия:" FontWeight="Bold" Foreground="#3E2723"/>
+                <TextBox Name="txtTopic" Height="30" Margin="0,5,0,15" VerticalContentAlignment="Center" Padding="5,0" BorderBrush="#3E2723" BorderThickness="1"/>
+            </StackPanel>
 
             <TextBlock Text="Статус:" FontWeight="Bold" Foreground="#3E2723"/>
             <ComboBox Name="cbStatus" Height="30" Margin="0,5,0,15" BorderBrush="#3E2723" BorderThickness="1">

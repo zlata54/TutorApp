@@ -56,33 +56,36 @@ namespace TutorApp
 
             try
             {
-                // Получаем время начала занятия
                 int hours = int.Parse(txtHours.Text);
                 int minutes = int.Parse(txtMinutes.Text);
                 DateTime startTime = dpDate.SelectedDate.Value.Date.AddHours(hours).AddMinutes(minutes);
 
-                // Получаем длительность
                 int duration = int.Parse(txtDuration.Text);
                 DateTime endTime = startTime.AddMinutes(duration);
 
+                decimal price = 1000;
+                if (txtPrice != null && !string.IsNullOrWhiteSpace(txtPrice.Text))
+                {
+                    decimal.TryParse(txtPrice.Text, out price);
+                }
+
                 using (var db = new AppDbContext())
                 {
-                    // Ищем любые занятия текущего пользователя, которые пересекаются по времени
                     var myStudentIds = db.Students.Where(s => s.UserId == CurrentUser.Id).Select(s => s.Id).ToList();
 
                     var conflictingLesson = db.Lessons
                         .Where(l => myStudentIds.Contains(l.StudentId))
-                        .ToList() 
+                        .ToList()
                         .FirstOrDefault(l =>
-                            (startTime >= l.Date && startTime < l.Date.AddMinutes(l.Duration)) || 
-                            (endTime > l.Date && endTime <= l.Date.AddMinutes(l.Duration))      
+                            (startTime >= l.Date && startTime < l.Date.AddMinutes(l.Duration)) ||
+                            (endTime > l.Date && endTime <= l.Date.AddMinutes(l.Duration))
                         );
 
                     if (conflictingLesson != null)
                     {
                         MessageBox.Show($"На это время уже запланировано занятие с учеником!\nНачало в {conflictingLesson.Date:HH:mm}",
                                         "Конфликт расписания", MessageBoxButton.OK, MessageBoxImage.Warning);
-                        return; 
+                        return;
                     }
 
                     var selectedStudent = cbStudents.SelectedItem as Student;
@@ -92,7 +95,8 @@ namespace TutorApp
                         Date = startTime,
                         Duration = duration,
                         Topic = txtTopic.Text.Trim(),
-                        Status = LessonStatus.Planned
+                        Status = LessonStatus.Planned,
+                        Price = price 
                     };
 
                     db.Lessons.Add(newLesson);

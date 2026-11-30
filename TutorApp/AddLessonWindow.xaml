@@ -31,6 +31,9 @@
             <TextBlock Text="Длительность (мин):" FontWeight="Bold" Foreground="#3E2723"/>
             <TextBox Name="txtDuration" Height="30" Margin="0,5,0,10" Text="60" VerticalContentAlignment="Center" Padding="5,0" BorderBrush="#3E2723" BorderThickness="1"/>
 
+            <TextBlock Text="Стоимость (руб):" FontWeight="Bold" Foreground="#3E2723"/>
+            <TextBox Name="txtPrice" Height="30" Margin="0,5,0,15" VerticalContentAlignment="Center" Padding="5,0" BorderBrush="#3E2723" BorderThickness="1" Text="1000"/>
+            
             <TextBlock Text="Тема занятия:" FontWeight="Bold" Foreground="#3E2723"/>
             <TextBox Name="txtTopic" Height="30" Margin="0,5,0,20" VerticalContentAlignment="Center" Padding="5,0" BorderBrush="#3E2723" BorderThickness="1"/>
 
