@@ -35,11 +35,50 @@ namespace TutorApp
         private void MenuBackup_Click(object sender, RoutedEventArgs e) { /* Бэкап */ }
         private void MenuRestore_Click(object sender, RoutedEventArgs e) { /* Восстановление */ }
         private void MenuExit_Click(object sender, RoutedEventArgs e) { Application.Current.Shutdown(); }
-        private void MenuReportGrades_Click(object sender, RoutedEventArgs e) { /* Отчет успеваемости */ }
-        private void MenuReportDebt_Click(object sender, RoutedEventArgs e) { /* Отчет задолженности */ }
+
+        private void MenuReportGrades_Click(object sender, RoutedEventArgs e)
+        {
+            var facade = new ReportFacade();
+            string report = facade.GenerateGradesReport();
+
+            ReportWindow window = new ReportWindow("Отчет по успеваемости", report);
+            window.ShowDialog();
+        }
+
+        private void MenuReportDebt_Click(object sender, RoutedEventArgs e)
+        {
+            var facade = new ReportFacade();
+            string report = facade.GenerateDebtReport();
+
+            ReportWindow window = new ReportWindow("Отчет по задолженностям", report);
+            window.ShowDialog();
+        }
+
         private void MenuAbout_Click(object sender, RoutedEventArgs e) { /* О программе */ }
 
-        private void SearchStudent_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e) { /* Поиск */ }
+        private void SearchStudent_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
+        {
+            if (StudentsDataGrid == null) return;
+
+            string searchText = SearchStudentBox.Text.Trim();
+
+            using (var db = new AppDbContext())
+            {
+                var allStudents = db.Students.Where(s => s.UserId == CurrentUser.Id).ToList();
+
+                if (!string.IsNullOrEmpty(searchText))
+                {
+                    allStudents = allStudents.Where(s =>
+                        (s.LastName != null && s.LastName.ToLower().Contains(searchText.ToLower())) ||
+                        (s.FirstName != null && s.FirstName.ToLower().Contains(searchText.ToLower())) ||
+                        (s.Subject != null && s.Subject.ToLower().Contains(searchText.ToLower()))
+                    ).ToList();
+                }
+
+                StudentsDataGrid.ItemsSource = allStudents;
+            }
+        }
+
         private void AddStudent_Click(object sender, RoutedEventArgs e)
         {
             // Создаем окно добавления

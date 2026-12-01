@@ -142,7 +142,8 @@
                         <Border Grid.Row="0" Background="#F4F1EA" BorderBrush="#3E2723" BorderThickness="1" CornerRadius="8" Padding="15" Margin="0,0,0,15">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="Поиск:" VerticalAlignment="Center" Margin="0,0,10,0" FontWeight="Bold" Foreground="#3E2723"/>
-                                <TextBox Width="250" Height="35" Margin="0,0,30,0" VerticalContentAlignment="Center" Padding="5,0" BorderBrush="#3E2723" BorderThickness="1"/>
+                                <TextBox Name="SearchStudentBox" Width="250" Height="35" Margin="0,0,30,0" VerticalContentAlignment="Center" Padding="5,0" BorderBrush="#3E2723" 
+                                         BorderThickness="1" TextChanged="SearchStudent_TextChanged"/>
                                 <Button Content="Добавить" Click="AddStudent_Click"/>
                                 <Button Content="Редактировать" Click="EditStudent_Click"/>
                                 <Button Content="Удалить" Style="{StaticResource DangerButton}" Click="DeleteStudent_Click"/>
@@ -175,10 +176,10 @@
                         <Border Grid.Row="0" Background="#F4F1EA" BorderBrush="#3E2723" BorderThickness="1" CornerRadius="8" Padding="15" Margin="0,0,0,15">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="Дата:" VerticalAlignment="Center" Margin="0,0,10,0" FontWeight="Bold" Foreground="#3E2723"/>
-                                <DatePicker Name="ScheduleDatePicker" Width="150" Height="30" Margin="0,0,20,0" SelectedDateChanged="ScheduleDatePicker_SelectedDateChanged"/>
+                                <DatePicker Name="ScheduleDatePicker" Width="150" Height="30" Margin="0,0,20,0" SelectedDateChanged="ScheduleDatePicker_SelectedDateChanged" VerticalContentAlignment="Center"/>
                                 
                                 <TextBlock Text="Статус:" VerticalAlignment="Center" Margin="0,0,10,0" FontWeight="Bold" Foreground="#3E2723"/>
-                                <ComboBox Name="StatusFilterCombo" Width="150" Height="30" Margin="0,0,20,0" SelectionChanged="StatusFilterCombo_SelectionChanged" SelectedIndex="0">
+                                <ComboBox Name="StatusFilterCombo" Width="150" Height="30" Margin="0,0,20,0" SelectionChanged="StatusFilterCombo_SelectionChanged" SelectedIndex="0" VerticalContentAlignment="Center">
                                     <ComboBoxItem Content="Все занятия"/>
                                     <ComboBoxItem Content="Запланированные"/>
                                     <ComboBoxItem Content="Проведенные"/>
@@ -193,7 +194,7 @@
                             <StackPanel Orientation="Horizontal">
                                 <Button Content="Редактировать" Click="EditLesson_Click" Margin="0,0,10,0"/>
                                 <Button Content="После занятия" Click="ChangeLessonStatus_Click" Margin="0,0,10,0"/>
-                                <Button Content="Удалить" Background="#D9534F" Click="DeleteLesson_Click"/>
+                                <Button Content="Удалить" Style="{StaticResource DangerButton}" Click="DeleteLesson_Click"/>
                             </StackPanel>
                         </Border>
 
@@ -236,7 +237,7 @@
                         <Border Grid.Row="1" Background="#F4F1EA" BorderBrush="#3E2723" BorderThickness="1" CornerRadius="8" Padding="15" Margin="0,0,0,15">
                             <StackPanel Orientation="Horizontal">
                                 <Button Content="Внести оплату" Click="AddPayment_Click" Margin="0,0,10,0"/>
-                                <Button Content="Удалить оплату" Background="#D9534F" Click="DeletePayment_Click"/>
+                                <Button Content="Удалить оплату" Style="{StaticResource DangerButton}" Click="DeletePayment_Click"/>
                             </StackPanel>
                         </Border>
 
