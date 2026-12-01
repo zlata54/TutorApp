@@ -45,16 +45,13 @@ namespace TutorApp
 
             using (var db = new AppDbContext())
             {
-                // Ищем пользователя в базе
-                var user = db.Users.FirstOrDefault(u => u.Login == login && u.PasswordHash == password);
+                var user = db.Users.FirstOrDefault(u => u.Login == login);
 
-                if (user != null)
+                if (user != null && PasswordHasher.VerifyPassword(password, user.PasswordHash))
                 {
-                    // Запоминаем, кто вошел
                     CurrentUser.Id = user.Id;
                     CurrentUser.Login = user.Login;
 
-                    // Открываем главное окно
                     MainWindow main = new MainWindow();
                     main.Show();
                     this.Close();

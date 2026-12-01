@@ -118,6 +118,7 @@
     <Compile Include="LessonDetailsWindow.xaml.cs">
       <DependentUpon>LessonDetailsWindow.xaml</DependentUpon>
     </Compile>
+    <Compile Include="PasswordHasher.cs" />
     <Compile Include="PaymentsListWindow.xaml.cs">
       <DependentUpon>PaymentsListWindow.xaml</DependentUpon>
     </Compile>

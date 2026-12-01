@@ -32,8 +32,63 @@ namespace TutorApp
             LoadStudents();
         }
 
-        private void MenuBackup_Click(object sender, RoutedEventArgs e) { /* Бэкап */ }
-        private void MenuRestore_Click(object sender, RoutedEventArgs e) { /* Восстановление */ }
+        /// <summary>
+        /// Создает резервную копию базы данных в папке "Документы" пользователя
+        /// </summary>
+        private void MenuBackup_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                string sourceFile = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "TutorDatabase.db");
+
+                // Создаем папку для бэкапов в "Моих документах"
+                string backupDir = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "TutorApp_Backups");
+
+                if (!System.IO.Directory.Exists(backupDir))
+                    System.IO.Directory.CreateDirectory(backupDir);
+
+                // Имя файла с датой
+                string backupFile = System.IO.Path.Combine(backupDir, $"Backup_{DateTime.Now:yyyy-MM-dd_HH-mm-ss}.db");
+
+                System.IO.File.Copy(sourceFile, backupFile, true);
+                MessageBox.Show($"Резервная копия успешно создана в папке Документы!\nПуть: {backupFile}", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка при создании копии: {ex.Message}", "Ошибка");
+            }
+        }
+
+        /// <summary>
+        /// Восстанавливает базу данных из выбранной резервной копии
+        /// </summary>
+        private void MenuRestore_Click(object sender, RoutedEventArgs e)
+        {
+            var dialog = new Microsoft.Win32.OpenFileDialog();
+            dialog.Filter = "SQLite Database (*.db)|*.db";
+            dialog.Title = "Выберите файл резервной копии";
+
+            if (dialog.ShowDialog() == true)
+            {
+                try
+                {
+                    string sourceFile = dialog.FileName;
+                    string targetFile = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "TutorDatabase.db");
+
+                    if (MessageBox.Show("Восстановить базу данных? Текущие данные будут перезаписаны!", "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes)
+                    {
+                        System.IO.File.Copy(sourceFile, targetFile, true);
+                        MessageBox.Show("База данных восстановлена! Пожалуйста, перезапустите программу.", "Успех");
+                        Application.Current.Shutdown();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Ошибка при восстановлении: {ex.Message}", "Ошибка");
+                }
+            }
+        }
+
         private void MenuExit_Click(object sender, RoutedEventArgs e) { Application.Current.Shutdown(); }
 
         private void MenuReportGrades_Click(object sender, RoutedEventArgs e)

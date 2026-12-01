@@ -38,7 +38,6 @@ namespace TutorApp
             string pass = txtNewPassword.Password;
             string confirm = txtConfirmPassword.Password;
 
-            // Валидация (проверка ввода)
             if (string.IsNullOrEmpty(login) || string.IsNullOrEmpty(pass))
             {
                 MessageBox.Show("Заполните все поля!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -59,18 +58,16 @@ namespace TutorApp
 
             using (var db = new AppDbContext())
             {
-                // Проверяем, нет ли уже такого логина
                 if (db.Users.Any(u => u.Login == login))
                 {
                     MessageBox.Show("Такой логин уже существует!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
 
-                // Создаем нового пользователя
                 var newUser = new User
                 {
                     Login = login,
-                    PasswordHash = pass 
+                    PasswordHash = PasswordHasher.HashPassword(pass) 
                 };
 
                 db.Users.Add(newUser);
